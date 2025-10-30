@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pengaduan - DUMAS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/laporan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="laporan-page">
+    <header class="laporan-header">
+        <div class="container">
+            <h1>DUMAS</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="laporan-hero">
+        <div class="container">
+            <h2>Sampaikan Pengaduan Anda</h2>
+            <p>Layanan pengaduan online untuk menampung aspirasi dan keluhan masyarakat dengan proses yang mudah dan transparan.</p>
+            <a href="#form-pengaduan" class="cta-button">Buat Pengaduan Baru</a>
+        </div>
+    </section>
+
+    <section id="form-pengaduan" class="form-section">
+        <div class="container">
+            <h2>Formulir Pengaduan</h2>
+            
+            <form class="laporan-form">
+                <div class="input-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan alamat email" required>
+                </div>
+                <div class="input-group">
+                    <label for="telepon">Nomor Telepon</label>
+                    <input type="tel" id="telepon" placeholder="Masukkan nomor telepon" required>
+                </div>
+                <div class="input-group">
+                    <label for="kategori">Kategori Pengaduan</label>
+                    <select id="kategori" required>
+                        <option value="" disabled selected>Pilih kategori pengaduan</option>
+                        <option value="infrastruktur">Infrastruktur Publik</option>
+                        <option value="pelayanan">Pelayanan Publik</option>
+                        <option value="lingkungan">Lingkungan Hidup</option>
+                        <option value="kesehatan">Pelayanan Kesehatan</option>
+                        <option value="pendidikan">Pendidikan</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="judul">Judul Pengaduan</label>
+                    <input type="text" id="judul" placeholder="Masukkan judul pengaduan" required>
+                </div>
+                <div class="input-group">
+                    <label for="deskripsi">Deskripsi Pengaduan</label>
+                    <textarea id="deskripsi" rows="5" placeholder="Jelaskan detail pengaduan Anda secara lengkap dan jelas" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="lokasi">Lokasi Kejadian</label>
+                    <input type="text" id="lokasi" placeholder="Masukkan lokasi kejadian" required>
+                </div>
+                <div class="input-group">
+                    <label>Unggah Bukti (Opsional)</label>
+                    <div class="file-upload-area">
+                        <label for="file-upload" style="cursor: pointer;">
+                            <span>Unggah file</span>
+                            <input id="file-upload" name="file-upload" type="file" style="display: none;" multiple>
+                        </label>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input id="setuju" name="setuju" type="checkbox" required>
+                    <label for="setuju">
+                        Saya menyetujui bahwa data yang saya berikan adalah benar.
+                    </label>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="submit-button">Kirim Pengaduan</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2>Proses Penanganan Pengaduan</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="number-circle">1</div>
+                    <h3>Pengajuan</h3>
+                    <p>Isi formulir pengaduan dengan data yang lengkap dan jelas</p>
+                </div>
+                <div class="info-card">
+                    <div class="number-circle">2</div>
+                    <h3>Verifikasi</h3>
+                    <p>Tim kami akan memverifikasi kelengkapan data pengaduan</p>
+                </div>
+                <div class="info-card">
+                    <div class="number-circle">3</div>
+                    <h3>Proses</h3>
+                    <p>Pengaduan diproses oleh unit terkait sesuai dengan kategorinya</p>
+                </div>
+                <div class="info-card">
+                    <div class="number-circle">4</div>
+                    <h3>Selesai</h3>
+                    <p>Anda akan menerima notifikasi ketika pengaduan telah selesai ditangani</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="laporan-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Layanan Pengaduan Online</h3>
+                    <p>Melayani masyarakat dengan profesionalisme dan transparansi.</p>
+                </div>
+                <div>
+                    <h3>Kontak Kami</h3>
+                    <p>Email: pengaduan@example.com</p>
+                    <p>Telepon: (021) 1234-5678</p>
+                </div>
+                <div>
+                    <h3>Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="#">Cek Status Pengaduan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; DUMAS</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pengaduan Anda telah berhasil dikirim.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
