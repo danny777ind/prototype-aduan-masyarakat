@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LaporanController;
+use App\Models\User;
 
 Route::get('/', function () {
     return view('index');
@@ -32,15 +33,72 @@ Route::get('/login', function () {
 })->name('login');
 
 
+Route::middleware('guest.admin')->group(function () {
+    Route::get('/login/admin', function () {
+        return view('admin.auth.login');
+    })->name('admin.login');
+
+    Route::post('/login/admin', function (Request $request) {
+
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+
+        $credentials['role'] = 'admin';
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->route('admin.report');
+        }
+
+        dd($credentials);
+
+
+        return back()->withErrors([
+            'email' => 'Email atau Password salah, atau anda bukan admin.',
+        ]);
+    })->name('admin.login.store');
+});
+
+
+Route::middleware(['admin'])
+    ->prefix('admin')
+    ->as('admin.')
+    ->group(function () {
+
+        Route::prefix('report')->name('report.')->group(function () {
+            Route::get('/', [LaporanController::class, 'indexAdmin'])->name('index');        // report.index
+            Route::get('/proses', [LaporanController::class, 'indexAdminProses'])->name('index-proses');        // report.index
+            Route::patch('/{id}/accept', [LaporanController::class, 'accept'])->name('accept');       // report.accept
+            Route::patch('/{id}/reject', [LaporanController::class, 'reject'])->name('reject');       // report.reject
+            Route::patch('/{id}/finish', [LaporanController::class, 'finish'])->name('finish');       // report.reject
+        });
+
+        Route::get('manage-users', function () {
+            $users = User::all();
+            return view('admin.dashboard.report.manage-user', compact('users'));
+        })->name('manage-users');
+        Route::delete('user/{id}', function ($id) {
+            User::findOrFail($id)->delete();
+            return back()->with('success', 'User deleted.');
+        })->name('user-delete');
+
+});
+
+
+
+
 Route::post('/auth/login', function (Request $request) {
     $credentials = $request->validate([
         'email' => ['required', 'email'],
         'password' => ['required'],
     ]);
 
+
     if (Auth::attempt($credentials)) {
         $request->session()->regenerate();
-        return redirect()->intended('/dashboard'); 
+        return redirect()->intended('/dashboard');
     }
 
     return back()->withErrors([

@@ -1,0 +1,161 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://akcdn.detik.net.id/community/media/visual/2022/11/19/kubah-hijau-gedung-dprmpr-senayan-jakarta_169.png?w=700&q=90")
+        no-repeat center center/cover;
+    height: 100vh;
+    backdrop-filter: brightness(40%);
+}
+
+/* ---------------- TOPBAR ---------------- */
+.topbar {
+    height: 65px;
+    background: linear-gradient(to bottom, #2c1608, #92491b);
+    position: relative;
+    color: #fff;
+}
+
+.item-topbaar {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    justify-content: space-between;
+    top: 50%;
+    box-sizing: border-box;
+}
+
+.menu-right {
+    background-color: #432818;
+    display: flex;
+    gap: 10px;
+    height: 40px;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.menu-right .item {
+    width: 40px;
+    border: 2px solid #bb9457;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bb9457;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-red {
+    background: #c12622;
+}
+
+.auth-info {
+    background-color: #432818;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 25px;
+    border-radius: 15px;
+}
+
+/* ---------------- CONTENT AREA ---------------- */
+.content-body {
+    padding: 0 25px;
+}
+
+.container {
+    background-color: #fff;
+    margin-top: 50px;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+    width: 230px;
+    background: #4b2e17;
+    color: #fff;
+    padding: 20px 0 20px 20px;
+}
+
+.sidebar h3 {
+    margin: 0 0 25px 0;
+    line-height: 22px;
+}
+
+.menu-item {
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 5px 0 0 5px;
+    cursor: pointer;
+}
+
+.menu-item.active,
+.menu-item:hover {
+    background: #e8d3a0;
+    color: #000 !important;
+}
+.menu-item.active a,
+.menu-item:hover a {
+    color: #000 !important;
+}
+
+/* ---------------- MAIN CONTENT ---------------- */
+.main-content {
+    width: 100%;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+th {
+    background: #f2f2f2;
+}
+
+.btn-green {
+    background: #0ea30e;
+    padding: 4px 10px;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-red2 {
+    background: #c12622;
+    padding: 4px 10px;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-reddark2 {
+    background: #4d0805;
+    padding: 4px 10px;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
