@@ -3,8 +3,6 @@
 @section('title', 'Daftar Laporan')
 
 @section('content')
-    <h2>Daftar Laporan</h2>
-
     <table>
         <thead>
             <tr style="text-align: left">
